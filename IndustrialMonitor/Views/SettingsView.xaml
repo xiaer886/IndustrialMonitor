@@ -1,0 +1,88 @@
+﻿<UserControl x:Class="IndustrialMonitor.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="16">
+            <TextBlock Text="⚙ 系统设置" FontSize="22" FontWeight="Bold" Margin="0,0,0,14"/>
+
+            <!-- 监控参数 -->
+            <Border Background="White" CornerRadius="8" Padding="20" Margin="0,0,0,14">
+                <StackPanel>
+                    <TextBlock Text="监控参数" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="38"/>
+                            <RowDefinition Height="38"/>
+                            <RowDefinition Height="38"/>
+                            <RowDefinition Height="38"/>
+                            <RowDefinition Height="38"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="温度阈值 (°C)" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" VerticalContentAlignment="Center"
+                                 Text="{Binding TemperatureThreshold, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="压力阈值 (MPa)" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" VerticalContentAlignment="Center"
+                                 Text="{Binding PressureThreshold, UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="刷新间隔 (ms)" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" VerticalContentAlignment="Center"
+                                 Text="{Binding RefreshIntervalMs , UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="滑动窗口大小" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="3" Grid.Column="1" VerticalContentAlignment="Center"
+                                 Text="{Binding SlidingWindowSize , UpdateSourceTrigger=PropertyChanged}"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="报警防抖 (秒)" VerticalAlignment="Center"/>
+                        <TextBox Grid.Row="4" Grid.Column="1" VerticalContentAlignment="Center"
+                                 Text="{Binding AlarmDebounceSeconds, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+
+                    <Button Content="保存配置" Command="{Binding SaveCommand}"
+                            HorizontalAlignment="Left" Padding="18,7" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 修改密码 -->
+            <Border Background="White" CornerRadius="8" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="🔒 修改密码" FontSize="15" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="38"/>
+                            <RowDefinition Height="38"/>
+                            <RowDefinition Height="38"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="180"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="旧密码" VerticalAlignment="Center"/>
+                        <PasswordBox Grid.Row="0" Grid.Column="1" x:Name="OldPwdBox" VerticalContentAlignment="Center"/>
+
+                        <TextBlock Grid.Row="1" Text="新密码" VerticalAlignment="Center"/>
+                        <PasswordBox Grid.Row="1" Grid.Column="1" x:Name="NewPwdBox" VerticalContentAlignment="Center"/>
+
+                        <TextBlock Grid.Row="2" Text="确认新密码" VerticalAlignment="Center"/>
+                        <PasswordBox Grid.Row="2" Grid.Column="1" x:Name="ConfirmPwdBox" VerticalContentAlignment="Center"/>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="修改密码" Click="ChangePassword_Click" Padding="18,7"/>
+                        <TextBlock Text="{Binding Message}" VerticalAlignment="Center"
+                                   Margin="14,0,0,0" Foreground="#64748B" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

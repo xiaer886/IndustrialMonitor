@@ -1,0 +1,97 @@
+﻿<UserControl x:Class="IndustrialMonitor.Views.UserManagementView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- 左：用户列表 -->
+        <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="14" Margin="0,0,10,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="👥 用户列表" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
+                    <Button Content="🔄 刷新" Command="{Binding RefreshCommand}"
+                            Padding="8,2" FontSize="11" Margin="12,0,0,0"/>
+                </StackPanel>
+
+                <DataGrid Grid.Row="1" ItemsSource="{Binding Users}"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          GridLinesVisibility="Horizontal" Background="Transparent"
+                          BorderThickness="0" HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="用户名" Binding="{Binding Username}" Width="120"/>
+                        <DataGridTextColumn Header="角色" Binding="{Binding Role}" Width="90"/>
+
+                        <DataGridTemplateColumn Header="状态" Width="80">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Text" Value="启用"/>
+                                                <Setter Property="Foreground" Value="#10B981"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsActive}" Value="False">
+                                                        <Setter Property="Text" Value="禁用"/>
+                                                        <Setter Property="Foreground" Value="#94A3B8"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn Header="操作" Width="130">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="{Binding IsActive, Converter={StaticResource ActiveButtonText}}"
+                                                Command="{Binding DataContext.ToggleUserCommand,
+                                                    RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}"
+                                                Padding="6,2" FontSize="11" Margin="0,0,4,0"/>
+                                        <Button Content="删除"
+                                                Command="{Binding DataContext.DeleteUserCommand,
+                                                    RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}"
+                                                Padding="6,2" FontSize="11"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- 右：新增用户 -->
+        <Border Grid.Column="1" Background="White" CornerRadius="8" Padding="18">
+            <StackPanel>
+                <TextBlock Text="➕ 新增用户" FontSize="15" FontWeight="Bold" Margin="0,0,0,14"/>
+
+                <TextBlock Text="用户名" FontSize="13" Margin="0,0,0,4"/>
+                <TextBox Text="{Binding NewUsername}" Height="32" VerticalContentAlignment="Center" Margin="0,0,0,12"/>
+
+                <TextBlock Text="密码" FontSize="13" Margin="0,0,0,4"/>
+                <PasswordBox x:Name="NewUserPassword" Height="32" VerticalContentAlignment="Center" Margin="0,0,0,12"/>
+
+                <TextBlock Text="角色" FontSize="13" Margin="0,0,0,4"/>
+                <ComboBox ItemsSource="{Binding Roles}" SelectedItem="{Binding NewRole}" Margin="0,0,0,16"/>
+
+                <Button Content="创建用户" Click="AddUserButton_Click" Height="36" FontWeight="Bold"/>
+
+                <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="#64748B"
+                           TextWrapping="Wrap" Margin="0,12,0,0"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
