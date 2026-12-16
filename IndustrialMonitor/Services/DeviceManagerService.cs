@@ -85,7 +85,7 @@ namespace IndustrialMonitor.Services
         public void RemoveDevice(DeviceViewModel device)
         {
             if(device is  null) return;
-            device.StartCommand.Execute(null);
+            //device.StartCommand.Execute(null);
             Devices.Remove(device);
 
             if (SelectedDevice == device)
